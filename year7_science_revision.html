@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 7 Science Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee; --surface: #ffffff; --surface2: #f0ede6; --border: #e0dbd0;
+    --text: #1a1814; --muted: #6b6560; --accent: #2d5a8e; --accent-light: #e8f0f9;
+    --green: #2d6b4a; --green-light: #e6f4ed; --amber: #8b5e00; --amber-light: #fef6e4;
+    --red: #8b2020; --red-light: #fdeaea; --radius: 10px;
+    --font: 'DM Sans', sans-serif; --mono: 'DM Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+  header { background: var(--text); color: #fff; padding: 18px 32px; display: flex; align-items: baseline; gap: 16px; }
+  header h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; }
+  header span { font-size: 13px; color: #aaa; font-family: var(--mono); }
+  .tab-nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 24px; scrollbar-width: none; }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn { padding: 14px 18px; border: none; background: none; font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.15s; display: flex; align-items: center; gap: 7px; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .topic-panel { display: none; padding: 28px 32px; max-width: 900px; margin: 0 auto; }
+  .topic-panel.active { display: block; }
+  .section-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .sec-btn { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+  .sec-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .sec-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+  .solo-intro { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 20px; font-size: 14px; color: var(--muted); }
+  .lesson-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; }
+  .lesson-header { padding: 13px 18px; background: var(--surface2); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .lesson-num-badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; font-family: var(--mono); }
+  .solo-criteria { padding: 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .criterion { display: flex; align-items: flex-start; gap: 12px; padding: 8px 10px; border-radius: 7px; transition: background 0.1s; cursor: pointer; }
+  .criterion:hover { background: var(--surface2); }
+  .solo-check { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--border); cursor: pointer; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all 0.15s; background: var(--surface); }
+  .solo-check.checked { background: var(--green); border-color: var(--green); color: #fff; }
+  .criterion-text { flex: 1; font-size: 14px; line-height: 1.5; }
+  .solo-tag { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .tag-pre { background: #e8e8e8; color: #555; }
+  .tag-uni { background: #d4e8ff; color: #1a4a7a; }
+  .tag-multi { background: #c3f0d4; color: #155a2e; }
+  .tag-rel { background: #ffe8b0; color: #7a4a00; }
+  .tag-ext { background: #f5d0f0; color: #6a1060; }
+  .lesson-progress { height: 3px; background: var(--border); }
+  .lesson-progress-bar { height: 100%; background: var(--green); transition: width 0.3s; border-radius: 2px; }
+  .mcq-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .mcq-q { font-size: 15px; font-weight: 500; margin-bottom: 14px; line-height: 1.5; }
+  .mcq-q .qnum { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 11px; font-weight: 600; font-family: var(--mono); padding: 1px 7px; border-radius: 4px; margin-right: 8px; }
+  .mcq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 600px) { .mcq-options { grid-template-columns: 1fr; } }
+  .mcq-opt { padding: 10px 14px; border: 1px solid var(--border); border-radius: 7px; cursor: pointer; font-size: 14px; transition: all 0.15s; background: var(--surface); text-align: left; font-family: var(--font); line-height: 1.4; }
+  .mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+  .mcq-opt.correct { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 500; }
+  .mcq-opt.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .mcq-opt:disabled { cursor: default; }
+  .mcq-feedback { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 6px; display: none; }
+  .mcq-feedback.show { display: block; }
+  .mcq-feedback.ok { background: var(--green-light); color: var(--green); }
+  .mcq-feedback.no { background: var(--red-light); color: var(--red); }
+  .sa-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .sa-q { font-size: 15px; font-weight: 500; margin-bottom: 6px; line-height: 1.5; }
+  .sa-hint { font-size: 12px; color: var(--muted); margin-bottom: 12px; font-family: var(--mono); }
+  .sa-input { width: 100%; border: 1px solid var(--border); border-radius: 7px; padding: 10px 14px; font-family: var(--font); font-size: 14px; resize: vertical; min-height: 80px; background: var(--bg); color: var(--text); transition: border 0.15s; line-height: 1.5; }
+  .sa-input:focus { outline: none; border-color: var(--accent); }
+  .sa-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border); font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+  .model-answer { margin-top: 12px; padding: 12px 16px; background: var(--amber-light); border: 1px solid #f0d080; border-radius: 7px; font-size: 14px; display: none; line-height: 1.6; }
+  .model-answer.show { display: block; }
+  .model-answer strong { display: block; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; color: var(--amber); margin-bottom: 6px; }
+  .self-rate { display: flex; gap: 6px; margin-top: 10px; align-items: center; display: none; }
+  .self-rate.show { display: flex; }
+  .self-rate span { font-size: 12px; color: var(--muted); margin-right: 4px; }
+  .rate-btn { padding: 5px 12px; border-radius: 5px; border: 1px solid var(--border); font-size: 12px; font-weight: 500; cursor: pointer; font-family: var(--font); transition: all 0.15s; }
+  .rate-got { background: var(--green-light); color: var(--green); border-color: var(--green); }
+  .rate-partial { background: var(--amber-light); color: var(--amber); border-color: #f0d080; }
+  .rate-not { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  .topic-overview { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .topic-icon-lg { font-size: 28px; width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .topic-meta h2 { font-size: 17px; font-weight: 600; }
+  .topic-meta p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .score-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .score-pill { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; font-family: var(--mono); border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+  .reset-btn { margin-left: auto; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border); background: transparent; font-size: 12px; font-family: var(--font); color: var(--muted); cursor: pointer; }
+  .reset-btn:hover { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  /* REVISION SPREAD */
+  .rs-intro { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 20px; margin-bottom: 18px; font-size: 14px; color: var(--muted); }
+  .rs-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .rs-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .rs-grid-1 { grid-template-columns: 1fr; }
+  @media (max-width: 650px) { .rs-grid, .rs-grid-3 { grid-template-columns: 1fr; } }
+  .rs-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .rs-card h3 { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--mono); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 2px; }
+  .rs-q { font-size: 13.5px; font-weight: 500; color: var(--text); margin-top: 6px; line-height: 1.4; }
+  .rs-input { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-family: var(--font); font-size: 13px; background: var(--bg); color: var(--text); resize: vertical; min-height: 52px; line-height: 1.5; transition: border 0.15s; }
+  .rs-input:focus { outline: none; border-color: var(--accent); }
+  .rs-input.single { min-height: 34px; resize: none; }
+  .rs-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+  .rs-table th { background: var(--surface2); padding: 6px 10px; text-align: left; font-weight: 600; font-size: 12px; border: 1px solid var(--border); color: var(--muted); }
+  .rs-table td { border: 1px solid var(--border); padding: 0; }
+  .rs-table td input, .rs-table td textarea { width: 100%; border: none; padding: 6px 10px; font-family: var(--font); font-size: 13px; background: transparent; color: var(--text); resize: none; min-height: 34px; }
+  .rs-table td input:focus, .rs-table td textarea:focus { outline: none; background: var(--accent-light); }
+  .rs-fill { font-size: 13.5px; line-height: 2; color: var(--text); }
+  .rs-fill input[type=text] { border: none; border-bottom: 1.5px solid var(--accent); background: transparent; font-family: var(--font); font-size: 13.5px; color: var(--text); width: 120px; padding: 0 4px; margin: 0 2px; }
+  .rs-fill input[type=text]:focus { outline: none; background: var(--accent-light); border-radius: 3px; }
+  .rs-fill input.wide { width: 180px; }
+  .rs-fill input.short { width: 70px; }
+  .rs-numbered { display: flex; flex-direction: column; gap: 4px; }
+  .rs-numbered-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .rs-numbered-item span { font-weight: 600; color: var(--muted); font-family: var(--mono); font-size: 12px; min-width: 18px; }
+  .rs-reveal-btn { margin-top: 10px; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border); background: transparent; font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; align-self: flex-start; transition: all 0.15s; }
+  .rs-reveal-btn:hover { background: var(--amber-light); color: var(--amber); border-color: #f0d080; }
+  .rs-answer { display: none; background: var(--amber-light); border: 1px solid #f0d080; border-radius: 6px; padding: 10px 14px; font-size: 13px; line-height: 1.6; color: var(--text); }
+  .rs-answer.show { display: block; }
+  .rs-answer strong { color: var(--amber); font-size: 11px; font-family: var(--mono); text-transform: uppercase; display: block; margin-bottom: 4px; }
+  /* YOUTUBE */
+  .yt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .yt-grid { grid-template-columns: 1fr; } }
+  .yt-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s; }
+  .yt-card:hover { border-color: #ff0000; }
+  .yt-top { display: flex; align-items: center; gap: 10px; }
+  .yt-logo { width: 32px; height: 22px; background: #ff0000; border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .yt-logo svg { width: 14px; fill: white; }
+  .yt-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .yt-channel { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .yt-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .yt-link { display: inline-block; margin-top: 4px; padding: 7px 14px; background: #ff0000; color: white; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; align-self: flex-start; transition: opacity 0.15s; }
+  .yt-link:hover { opacity: 0.85; }
+  /* SUMMARY */
+  .sum-header { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+  .sum-header h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .sum-header p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .sum-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .sum-name-row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .sum-name-row label { font-size: 13px; color: var(--muted); }
+  .sum-name-row input { border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-family: var(--font); font-size: 13px; background: var(--bg); color: var(--text); width: 200px; }
+  .sum-name-row input:focus { outline: none; border-color: var(--accent); }
+  .sum-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .sum-lesson-header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--surface2); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+  .sum-criteria-list { padding: 10px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .sum-criterion-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; padding: 4px 0; }
+  .sum-status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .dot-done { background: var(--green); }
+  .dot-todo { background: var(--border); }
+  .sum-mcq-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 18px; margin-bottom: 12px; font-size: 14px; display: flex; align-items: center; gap: 12px; }
+  .sum-big-score { font-size: 28px; font-weight: 600; font-family: var(--mono); color: var(--accent); }
+  .copy-success { display: none; color: var(--green); font-size: 13px; font-weight: 500; }
+  .copy-success.show { display: inline; }
+  @media print {
+    header, .tab-nav, .section-tabs, .sum-actions { display: none !important; }
+    .topic-panel { display: block !important; padding: 10px; }
+    .section-panel { display: none !important; }
+    .section-panel.print-target { display: block !important; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Year 7 Science Revision</h1>
+  <span>Self-Assessment · Revision Spreads · Questions · Videos</span>
+</header>
+<nav class="tab-nav" id="topicNav"></nav>
+<main id="topicPanels"></main>
+<script>
+const TOPICS = [
+  {
+    id: "acids", label: "Acids & Alkalis", code: "7F", teacher: "SDO", color: "#1a6b4a", icon: "🧪",
+    lessons: [
+      { title: "Common Acids and Alkalis", obj: "Identify household acids and alkalis and understand their properties.",
+        criteria: [
+          { level: "pre", text: "I can name examples of common acids and alkalis." },
+          { level: "uni", text: "I can describe where we find acids and alkalis in everyday life." },
+          { level: "multi", text: "I can describe some hazards and uses of acids and alkalis." },
+          { level: "rel", text: "I can explain the differences in properties of acids and alkalis." },
+          { level: "ext", text: "I can analyse real-world uses of acids and alkalis and relate them to their properties." }
+        ]},
+      { title: "The pH Scale", obj: "Classify substances based on pH and explain the scale.",
+        criteria: [
+          { level: "pre", text: "I can state that the pH scale runs from 0 to 14." },
+          { level: "uni", text: "I can describe which values represent acids, alkalis and neutral." },
+          { level: "multi", text: "I can use pH values to classify common substances." },
+          { level: "rel", text: "I can explain the relationship between strength of acid/alkali and pH." },
+          { level: "ext", text: "I can interpret pH data and explain real-world implications." }
+        ]},
+      { title: "Indicators in Chemistry", obj: "Use indicators to identify acids and alkalis.",
+        criteria: [
+          { level: "pre", text: "I can name litmus and universal indicator." },
+          { level: "uni", text: "I can describe the colour change of an indicator with an acid or alkali." },
+          { level: "multi", text: "I can use indicators to test known substances." },
+          { level: "rel", text: "I can explain how indicators reveal pH values." },
+          { level: "ext", text: "I can evaluate which indicator is best for different purposes." }
+        ]},
+      { title: "Neutralisation", obj: "Describe the reaction between acids and alkalis.",
+        criteria: [
+          { level: "pre", text: "I can state that an acid and alkali can cancel each other out." },
+          { level: "uni", text: "I can describe what neutralisation means." },
+          { level: "multi", text: "I can write word equations for neutralisation reactions." },
+          { level: "rel", text: "I can explain the process of neutralisation in terms of pH change." },
+          { level: "ext", text: "I can analyse the role of neutralisation in various chemical applications." }
+        ]},
+      { title: "Everyday Neutralisation", obj: "Explain real-life uses of neutralisation.",
+        criteria: [
+          { level: "pre", text: "I can name examples like indigestion remedies or soil treatment." },
+          { level: "uni", text: "I can describe one use of neutralisation in real life." },
+          { level: "multi", text: "I can describe how neutralisation is used in several real-world settings." },
+          { level: "rel", text: "I can explain the importance of neutralisation in maintaining balance." },
+          { level: "ext", text: "I can evaluate different neutralisation scenarios and their effectiveness." }
+        ]}
+    ],
+    mcqs: [
+      { q: "What colour does universal indicator turn in a strongly acidic solution?", opts: ["Purple", "Green", "Red", "Blue"], ans: 2, exp: "Universal indicator turns red/dark red in strongly acidic solutions (pH 1-3)." },
+      { q: "What pH value represents a neutral solution?", opts: ["0", "7", "14", "5"], ans: 1, exp: "pH 7 is neutral — neither acidic nor alkaline. Pure water has a pH of 7." },
+      { q: "What are the products of a neutralisation reaction?", opts: ["Acid + water", "Salt + water", "Base + acid", "Salt + oxygen"], ans: 1, exp: "Acid + alkali → salt + water. This is the general equation for neutralisation." },
+      { q: "What does litmus paper turn when dipped into an alkaline solution?", opts: ["Red", "Yellow", "Green", "Blue"], ans: 3, exp: "Litmus turns blue in alkaline solutions and red in acidic solutions." },
+      { q: "Hydrochloric acid reacts with sodium hydroxide. What salt is produced?", opts: ["Sodium sulfate", "Sodium nitrate", "Sodium chloride", "Sodium carbonate"], ans: 2, exp: "Hydrochloric acid always produces chloride salts. HCl + NaOH → NaCl + H₂O." },
+      { q: "A bee sting is acidic. Which substance would best neutralise it?", opts: ["Lemon juice (pH 2)", "Vinegar (pH 3)", "Bicarbonate of soda (pH 8)", "Hydrochloric acid (pH 1)"], ans: 2, exp: "Bee stings are acidic so need an alkaline substance to neutralise them. Bicarbonate of soda is mildly alkaline." },
+      { q: "Which of the following has the lowest pH?", opts: ["Milk (pH 6.5)", "Stomach acid (pH 1)", "Rainwater (pH 5.6)", "Baking soda (pH 9)"], ans: 1, exp: "Stomach acid has pH ≈ 1, making it the most acidic substance in the list." },
+      { q: "Why is toothpaste alkaline?", opts: ["To whiten teeth", "To neutralise acids produced by bacteria in the mouth", "To kill viruses", "To make teeth stronger"], ans: 1, exp: "Bacteria in the mouth produce acids that erode enamel. Alkaline toothpaste neutralises these acids." }
+    ],
+    shortAnswer: [
+      { q: "Describe what an indicator is and explain how universal indicator is more useful than litmus.", marks: 3, model: "An indicator is a substance that changes colour depending on whether a solution is acidic or alkaline (1). Litmus only shows if something is acidic (red) or alkaline (blue) (1). Universal indicator shows a range of colours across the pH scale, allowing us to estimate the actual pH value (1)." },
+      { q: "A student adds sodium hydroxide solution to hydrochloric acid. Describe what happens to the pH as the alkali is added, and explain why.", marks: 4, model: "The pH starts low (acidic, around pH 1-2) because HCl is a strong acid (1). As sodium hydroxide is added, it neutralises the acid so pH increases (1). At the point where acid and alkali are equal amounts, pH reaches 7 (neutral) (1). If excess alkali is added, pH rises above 7 into the alkaline range (1)." },
+      { q: "Explain why farmers add lime (calcium hydroxide) to acidic soils. Write a word equation for the reaction.", marks: 3, model: "Lime is an alkali and neutralises the excess acid in the soil (1), raising the pH to a level suitable for crops to grow (1). Calcium hydroxide + sulfuric acid → calcium sulfate + water (1)." },
+      { q: "A wasp sting is alkaline but a bee sting is acidic. Explain why they are treated with different substances.", marks: 3, model: "A bee sting is acidic, so an alkaline substance such as bicarbonate of soda is used to neutralise it (1). A wasp sting is alkaline, so an acidic substance such as vinegar is applied (1). In both cases the aim is to neutralise the sting and reduce pain and swelling (1)." },
+      { q: "Write word equations for: (a) lithium hydroxide + hydrochloric acid, (b) sodium hydroxide + sulfuric acid.", marks: 4, model: "(a) Lithium hydroxide + hydrochloric acid → lithium chloride + water (2). (b) Sodium hydroxide + sulfuric acid → sodium sulfate + water (2)." }
+    ]
+  },
+  {
+    id: "cells", label: "Cells, Tissues & Organs", code: "7A", teacher: "NMC", color: "#2d5a8e", icon: "🔬",
+    lessons: [
+      { title: "Introduction to Cells", obj: "Identify the structure and function of animal and plant cells.",
+        criteria: [
+          { level: "pre", text: "I can name the main parts of a plant and animal cell." },
+          { level: "uni", text: "I can describe the function of one cell part." },
+          { level: "multi", text: "I can describe the functions of several parts of a cell." },
+          { level: "rel", text: "I can compare similarities and differences between plant and animal cells." },
+          { level: "ext", text: "I can evaluate how cell structures help them perform specific functions." }
+        ]},
+      { title: "Using Microscopes", obj: "Use a microscope to observe and interpret cell structures.",
+        criteria: [
+          { level: "pre", text: "I can identify a microscope." },
+          { level: "uni", text: "I can label the parts of a microscope." },
+          { level: "multi", text: "I can use a microscope to view a cell." },
+          { level: "rel", text: "I can focus and compare different cell types." },
+          { level: "ext", text: "I can calculate magnification and interpret microscopic images." }
+        ]},
+      { title: "Specialised Cells", obj: "Understand how specialised cells are adapted to their functions.",
+        criteria: [
+          { level: "pre", text: "I can name a specialised cell (e.g. sperm, nerve)." },
+          { level: "uni", text: "I can describe the function of one specialised cell." },
+          { level: "multi", text: "I can describe multiple specialised cells and their functions." },
+          { level: "rel", text: "I can explain how the structure supports the function of the cells." },
+          { level: "ext", text: "I can evaluate how cell specialisation increases efficiency in organisms." }
+        ]},
+      { title: "Tissues and Organs", obj: "Describe how cells form tissues, organs, and organ systems.",
+        criteria: [
+          { level: "pre", text: "I can define tissue and organ." },
+          { level: "uni", text: "I can name examples of tissues and organs." },
+          { level: "multi", text: "I can describe how cells build tissues and tissues form organs." },
+          { level: "rel", text: "I can explain how different tissues work together in organs." },
+          { level: "ext", text: "I can analyse how different organ systems interact (e.g. digestive and circulatory)." }
+        ]},
+      { title: "Unicellular Organisms", obj: "Compare unicellular and multicellular organisms.",
+        criteria: [
+          { level: "pre", text: "I can define a unicellular organism." },
+          { level: "uni", text: "I can give examples of unicellular organisms." },
+          { level: "multi", text: "I can list features of both unicellular and multicellular organisms." },
+          { level: "rel", text: "I can compare how each type survives and functions." },
+          { level: "ext", text: "I can evaluate advantages and disadvantages of each form." }
+        ]}
+    ],
+    mcqs: [
+      { q: "Which cell part controls what enters and leaves the cell?", opts: ["Cell wall", "Nucleus", "Cell membrane", "Vacuole"], ans: 2, exp: "The cell membrane controls what substances can pass in and out of the cell — it is selectively permeable." },
+      { q: "Which of these parts is found in plant cells BUT NOT in animal cells?", opts: ["Nucleus", "Mitochondria", "Cell membrane", "Cell wall"], ans: 3, exp: "Plant cells have a cell wall (made of cellulose), a vacuole, and chloroplasts — these are absent in animal cells." },
+      { q: "What is the function of the mitochondria?", opts: ["Store DNA", "Produce food by photosynthesis", "Release energy through respiration", "Control the cell"], ans: 2, exp: "Mitochondria are the site of aerobic respiration — they release energy from glucose." },
+      { q: "What is magnification if the eyepiece lens is ×10 and the objective lens is ×40?", opts: ["×50", "×400", "×4", "×14"], ans: 1, exp: "Total magnification = eyepiece × objective = 10 × 40 = ×400." },
+      { q: "What is a tissue?", opts: ["A single cell", "A group of similar cells working together", "A collection of different organs", "A single organ"], ans: 1, exp: "A tissue is a group of similar cells that work together to carry out a specific function." },
+      { q: "Which organ system transports oxygen and nutrients around the body?", opts: ["Digestive system", "Nervous system", "Circulatory system", "Urinary system"], ans: 2, exp: "The circulatory system (heart, blood, blood vessels) transports oxygen, nutrients, and waste products around the body." },
+      { q: "What is the correct order of organisation from smallest to largest?", opts: ["Organ → Cell → Tissue → Organ system", "Cell → Tissue → Organ → Organ system", "Tissue → Cell → Organ → Organ system", "Cell → Organ → Tissue → Organ system"], ans: 1, exp: "The correct hierarchy is: Cell → Tissue → Organ → Organ system → Organism." },
+      { q: "Which of these is an example of a unicellular organism?", opts: ["Mushroom", "Oak tree", "Amoeba", "Earthworm"], ans: 2, exp: "Amoeba is a single-celled (unicellular) organism. It carries out all life processes in one cell." }
+    ],
+    shortAnswer: [
+      { q: "Compare and contrast animal and plant cells. Give three similarities and two differences.", marks: 5, model: "Similarities (any 3): both have a nucleus (1), cytoplasm (1), cell membrane (1), mitochondria (1). Differences: plant cells have a cell wall, vacuole and chloroplasts (1); animal cells do not have these structures (1)." },
+      { q: "Describe the function of each of the following cell parts: nucleus, cell membrane, chloroplast, mitochondria.", marks: 4, model: "Nucleus: controls the cell and contains DNA/genetic information (1). Cell membrane: controls what enters and leaves the cell (1). Chloroplast: absorbs light energy for photosynthesis (1). Mitochondria: site of respiration — releases energy from glucose (1)." },
+      { q: "Explain what is meant by a specialised cell. Give one example and describe how its structure is adapted to its function.", marks: 3, model: "A specialised cell is one that has a specific structure adapted for a particular function (1). Example: red blood cell — it has no nucleus, giving more room for haemoglobin (1). Its biconcave shape gives a large surface area for absorbing oxygen (1)." },
+      { q: "Describe how cells, tissues, organs and organ systems are related. Use an example to illustrate your answer.", marks: 4, model: "Cells are the basic unit of life (1). Groups of similar cells form tissues (1). Different tissues work together to form organs (1). Organs working together form organ systems e.g. the heart is an organ made of muscle tissue and cardiac tissue, part of the circulatory system (1)." },
+      { q: "Describe the method a student would follow to prepare a slide of onion cells and view them under a microscope.", marks: 4, model: "Peel a thin layer of onion epidermis (1). Place it on a glass slide and add a drop of iodine stain (1). Place a coverslip carefully on top to avoid air bubbles (1). Place slide on microscope stage, start with lowest magnification, focus using coarse then fine adjustment knob (1)." }
+    ]
+  },
+  {
+    id: "forces", label: "Forces & Motion", code: "7K", teacher: "SKH", color: "#6b3a8b", icon: "⚡",
+    lessons: [
+      { title: "Types of Forces", obj: "Identify different types of contact and non-contact forces.",
+        criteria: [
+          { level: "pre", text: "I can name different types of contact and non-contact forces." },
+          { level: "uni", text: "I can describe the effect of a single force on an object." },
+          { level: "multi", text: "I can describe how balanced and unbalanced forces affect an object." },
+          { level: "rel", text: "I can explain the difference between contact and non-contact forces using examples." },
+          { level: "ext", text: "I can apply understanding of force types to real-world contexts (e.g. suspension systems, Newton meters)." }
+        ]},
+      { title: "Measuring Forces", obj: "Measure forces using Newton meters and understand units of force.",
+        criteria: [
+          { level: "pre", text: "I can identify a Newton meter." },
+          { level: "uni", text: "I can describe how a Newton meter works." },
+          { level: "multi", text: "I can measure different forces using the correct units (N)." },
+          { level: "rel", text: "I can explain how to use readings to compare forces." },
+          { level: "ext", text: "I can design and carry out a method to investigate force and extension." }
+        ]},
+      { title: "Friction and Resistance", obj: "Explore the effects of friction and air resistance on motion.",
+        criteria: [
+          { level: "pre", text: "I can state that friction is a force." },
+          { level: "uni", text: "I can describe one situation where friction or air resistance affects movement." },
+          { level: "multi", text: "I can describe how surface type and speed affect friction or air resistance." },
+          { level: "rel", text: "I can explain how these forces oppose motion and suggest ways to reduce them." },
+          { level: "ext", text: "I can evaluate designs that use friction intentionally (e.g. car tyres, parachutes)." }
+        ]},
+      { title: "Balanced and Unbalanced Forces", obj: "Describe how balanced and unbalanced forces affect the motion of objects.",
+        criteria: [
+          { level: "pre", text: "I can state what happens when forces are equal or unequal." },
+          { level: "uni", text: "I can describe the motion of an object with one unbalanced force." },
+          { level: "multi", text: "I can describe how multiple forces affect motion." },
+          { level: "rel", text: "I can explain the resulting motion using force diagrams." },
+          { level: "ext", text: "I can predict and justify outcomes in unfamiliar balanced/unbalanced scenarios." }
+        ]},
+      { title: "Speed and Motion Graphs", obj: "Calculate speed and interpret simple distance-time graphs.",
+        criteria: [
+          { level: "pre", text: "I can define speed as distance divided by time." },
+          { level: "uni", text: "I can calculate speed from given values." },
+          { level: "multi", text: "I can interpret distance-time graphs for constant motion." },
+          { level: "rel", text: "I can explain what different slopes on the graph represent." },
+          { level: "ext", text: "I can apply graph analysis to explain journeys and real-life motion." }
+        ]}
+    ],
+    mcqs: [
+      { q: "Which of these is a NON-CONTACT force?", opts: ["Friction", "Normal reaction", "Gravity", "Air resistance"], ans: 2, exp: "Gravity acts at a distance without physical contact. Friction, normal reaction, and air resistance all require contact." },
+      { q: "What unit is force measured in?", opts: ["Kilograms (kg)", "Metres (m)", "Newtons (N)", "Joules (J)"], ans: 2, exp: "Force is measured in Newtons (N), named after Isaac Newton." },
+      { q: "A car travels 150 m in 10 seconds. What is its speed?", opts: ["15 m/s", "1500 m/s", "0.067 m/s", "160 m/s"], ans: 0, exp: "Speed = distance ÷ time = 150 ÷ 10 = 15 m/s." },
+      { q: "What happens to an object when forces acting on it are balanced?", opts: ["It accelerates", "It decelerates", "It stays stationary or moves at constant speed", "It changes direction"], ans: 2, exp: "Balanced forces produce no change in motion — a stationary object stays still, a moving object continues at the same speed." },
+      { q: "What does a steeper slope on a distance-time graph indicate?", opts: ["Slower speed", "The object is stationary", "Greater speed", "Deceleration"], ans: 2, exp: "A steeper slope means more distance covered per unit of time — so a greater speed." },
+      { q: "What is the weight of an object with a mass of 8 kg? (g = 10 N/kg)", opts: ["8 N", "80 N", "0.8 N", "800 N"], ans: 1, exp: "Weight = mass × gravitational field strength = 8 × 10 = 80 N." },
+      { q: "What does a horizontal line on a distance-time graph mean?", opts: ["Constant speed", "Increasing speed", "The object is stationary", "Decreasing speed"], ans: 2, exp: "A horizontal line shows no change in distance over time — the object is not moving." },
+      { q: "Which of these describes friction correctly?", opts: ["A force that speeds objects up", "A non-contact force between surfaces", "A contact force that opposes motion", "A force that only acts in liquids"], ans: 2, exp: "Friction is a contact force that acts between surfaces in contact, opposing relative motion." }
+    ],
+    shortAnswer: [
+      { q: "Explain the difference between mass and weight. Include units for each.", marks: 3, model: "Mass is the amount of matter in an object, measured in kilograms (kg) (1). Weight is the force of gravity acting on an object, measured in Newtons (N) (1). Weight depends on gravitational field strength — the same mass has different weight on different planets (1)." },
+      { q: "Describe an experiment to investigate the extension of a spring. Include what you would change, measure and keep the same.", marks: 4, model: "Add weights one at a time to a spring (independent variable: force in N) (1). Measure the length of the spring each time and calculate extension = new length − original length (dependent variable) (1). Keep the same spring and ruler (controlled variables) (1). Record results in a table and plot a graph — expect a straight line up to the limit of proportionality (1)." },
+      { q: "Explain why skydivers reach a terminal velocity. Use the idea of balanced forces.", marks: 4, model: "When a skydiver jumps, gravity (weight) pulls them down and air resistance acts upward (1). Initially, weight is greater than air resistance so they accelerate (1). As speed increases, air resistance increases until it equals weight (1). When the forces are balanced, acceleration stops and they fall at constant terminal velocity (1)." },
+      { q: "A distance-time graph shows a steep slope, then a horizontal line, then a less steep slope. Describe the journey shown.", marks: 3, model: "The steep slope shows the object moving quickly at a high constant speed (1). The horizontal line shows the object has stopped — no distance is being covered (1). The less steep slope shows the object moving again but at a slower speed than before (1)." },
+      { q: "Calculate the pressure exerted by a force of 250 N acting on an area of 0.5 m². Give the unit.", marks: 3, model: "Pressure = force ÷ area (1). Pressure = 250 ÷ 0.5 (1) = 500 Pa (Pascals) (1)." }
+    ]
+  },
+  {
+    id: "muscles", label: "Muscles, Blood & Bones", code: "7C", teacher: "CWA", color: "#8b2020", icon: "🦴",
+    lessons: [
+      { title: "Skeleton Functions", obj: "Describe the functions and structure of the human skeleton.",
+        criteria: [
+          { level: "pre", text: "I can name key bones in the human skeleton (e.g. skull, femur, ribs)." },
+          { level: "uni", text: "I can describe the function of one major part of the skeleton." },
+          { level: "multi", text: "I can describe several functions of the skeleton and match them to bones." },
+          { level: "rel", text: "I can explain how the skeleton, muscles and joints work together for movement." },
+          { level: "ext", text: "I can compare the human skeleton to animals with different structures and explain adaptations." }
+        ]},
+      { title: "Joints and Movement", obj: "Explain how muscles and joints work together to allow movement.",
+        criteria: [
+          { level: "pre", text: "I can name different types of joints in the body." },
+          { level: "uni", text: "I can describe how a hinge joint works." },
+          { level: "multi", text: "I can describe the movement allowed by different joints." },
+          { level: "rel", text: "I can explain how joints, ligaments, and cartilage help bones move smoothly." },
+          { level: "ext", text: "I can evaluate how different joint types suit the movement needs of different body parts." }
+        ]},
+      { title: "Muscles in Action", obj: "Describe how muscles contract and work in pairs.",
+        criteria: [
+          { level: "pre", text: "I can identify that muscles move bones." },
+          { level: "uni", text: "I can describe one example of muscles working in a pair." },
+          { level: "multi", text: "I can describe the role of antagonistic muscle pairs in movement." },
+          { level: "rel", text: "I can explain how the biceps and triceps work as an antagonistic pair." },
+          { level: "ext", text: "I can analyse how muscle contraction contributes to different body actions." }
+        ]},
+      { title: "Blood Components", obj: "Identify and describe the functions of blood components.",
+        criteria: [
+          { level: "pre", text: "I can list the four components of blood." },
+          { level: "uni", text: "I can describe the function of red blood cells." },
+          { level: "multi", text: "I can describe the function of red cells, white cells, platelets and plasma." },
+          { level: "rel", text: "I can explain how these components work together to support life." },
+          { level: "ext", text: "I can evaluate how changes in blood composition can affect health." }
+        ]},
+      { title: "The Circulatory System", obj: "Describe how the heart and blood vessels work to circulate blood.",
+        criteria: [
+          { level: "pre", text: "I can identify the heart and major blood vessels." },
+          { level: "uni", text: "I can describe how blood flows through the heart in one direction." },
+          { level: "multi", text: "I can describe the role of arteries, veins and capillaries." },
+          { level: "rel", text: "I can explain how blood circulates in a double loop (heart-lungs-body)." },
+          { level: "ext", text: "I can apply understanding to explain how exercise affects heart rate and circulation." }
+        ]}
+    ],
+    mcqs: [
+      { q: "What are the three main functions of the skeleton?", opts: ["Movement, digestion, protection", "Support, protection, movement", "Breathing, support, digestion", "Protection, reproduction, movement"], ans: 1, exp: "The skeleton provides support, protection for organs, and enables movement by working with muscles." },
+      { q: "What connects muscle to bone?", opts: ["Ligaments", "Cartilage", "Tendons", "Synovial fluid"], ans: 2, exp: "Tendons connect muscles to bones. Ligaments connect bone to bone." },
+      { q: "When the biceps contracts, what happens to the triceps?", opts: ["It also contracts", "It relaxes", "It stays the same", "It tears"], ans: 1, exp: "The biceps and triceps are an antagonistic pair — when one contracts, the other relaxes. Biceps contracts → arm bends → triceps relaxes." },
+      { q: "Which blood component carries oxygen around the body?", opts: ["White blood cells", "Plasma", "Platelets", "Red blood cells"], ans: 3, exp: "Red blood cells contain haemoglobin, which binds to oxygen and carries it from the lungs to body tissues." },
+      { q: "What is the function of white blood cells?", opts: ["Carry oxygen", "Help blood clot", "Fight infection", "Transport nutrients"], ans: 2, exp: "White blood cells are part of the immune system — they fight infection by engulfing pathogens or producing antibodies." },
+      { q: "Which blood vessels carry blood AWAY from the heart?", opts: ["Veins", "Capillaries", "Arteries", "Venules"], ans: 2, exp: "Arteries carry oxygenated blood away from the heart. Veins return deoxygenated blood back to the heart." },
+      { q: "What type of joint is found at the elbow?", opts: ["Ball and socket", "Hinge joint", "Pivot joint", "Fixed joint"], ans: 1, exp: "The elbow is a hinge joint — it allows movement in one plane (bending and straightening). The shoulder is a ball and socket joint." },
+      { q: "What does plasma carry in the blood?", opts: ["Only oxygen", "Red blood cells, nutrients, hormones and waste", "Only white blood cells", "Carbon dioxide only"], ans: 1, exp: "Plasma is the liquid part of blood. It transports red and white blood cells, platelets, nutrients, hormones, and waste products." }
+    ],
+    shortAnswer: [
+      { q: "Explain how the biceps and triceps work as an antagonistic pair to bend and straighten the arm.", marks: 4, model: "Muscles can only pull — they cannot push (1). To bend the arm, the biceps contracts (shortens) and the triceps relaxes (lengthens) (1). To straighten the arm, the triceps contracts and the biceps relaxes (1). This arrangement of muscles working in opposite pairs is called antagonistic — it allows movement in both directions (1)." },
+      { q: "Describe the function of arteries, veins and capillaries.", marks: 3, model: "Arteries carry oxygenated blood away from the heart at high pressure — they have thick muscular walls (1). Veins carry deoxygenated blood back to the heart — they have thinner walls and valves to prevent backflow (1). Capillaries are tiny vessels with walls one cell thick, allowing exchange of oxygen, nutrients and waste with body tissues (1)." },
+      { q: "Describe the four components of blood and give the function of each.", marks: 4, model: "Red blood cells: carry oxygen using haemoglobin (1). White blood cells: fight infection/produce antibodies (1). Platelets: help blood to clot when a vessel is damaged (1). Plasma: liquid that transports cells, nutrients, hormones and waste products (1)." },
+      { q: "Explain why joints, tendons, ligaments and cartilage are all needed for movement.", marks: 4, model: "Joints are where bones meet and allow movement (1). Tendons connect muscles to bones so that muscle contraction causes bone movement (1). Ligaments connect bones to each other and prevent dislocation (1). Cartilage covers the ends of bones, reducing friction and cushioning the joint (1)." },
+      { q: "Explain why oxygen is needed in the body and describe how it gets from the air to the cells.", marks: 4, model: "Oxygen is needed for aerobic respiration — the process that releases energy from glucose (1). When we breathe in, oxygen enters the lungs and diffuses across the alveoli into the blood (1). Red blood cells pick up oxygen and carry it in the bloodstream to all body cells (1). At the cells, oxygen diffuses out of the capillaries into the cells for respiration (1)." }
+    ]
+  },
+  {
+    id: "particles", label: "Particle Model", code: "7G", teacher: "MFD", color: "#4a6b1a", icon: "⚛️",
+    lessons: [
+      { title: "States of Matter", obj: "Describe and compare the properties of solids, liquids and gases.",
+        criteria: [
+          { level: "pre", text: "I can name the three states of matter." },
+          { level: "uni", text: "I can describe the basic properties of a solid, liquid or gas using particle theory." },
+          { level: "multi", text: "I can describe and compare the properties of solids, liquids and gases." },
+          { level: "rel", text: "I can explain how particle arrangement and movement affect properties." },
+          { level: "ext", text: "I can predict changes in behaviour when a substance changes state." }
+        ]},
+      { title: "Changes of State", obj: "Explain melting, boiling and condensing using the particle model.",
+        criteria: [
+          { level: "pre", text: "I can list melting, boiling and condensing as changes of state." },
+          { level: "uni", text: "I can describe what happens to particles during one state change." },
+          { level: "multi", text: "I can describe what happens to particles during multiple state changes." },
+          { level: "rel", text: "I can explain how energy input or removal affects particle behaviour." },
+          { level: "ext", text: "I can apply particle theory to explain real-life processes like sweating, boiling or freezing." }
+        ]},
+      { title: "Heating and Cooling", obj: "Interpret heating and cooling curves using the particle model.",
+        criteria: [
+          { level: "pre", text: "I can identify flat and sloped sections of a heating or cooling graph." },
+          { level: "uni", text: "I can describe what is happening during a change in temperature." },
+          { level: "multi", text: "I can describe how particle motion changes across different sections of the graph." },
+          { level: "rel", text: "I can explain how energy is used during state changes versus temperature changes." },
+          { level: "ext", text: "I can analyse data from a heating/cooling practical and explain particle behaviour at each stage." }
+        ]},
+      { title: "Diffusion", obj: "Explain the process of diffusion using the particle model.",
+        criteria: [
+          { level: "pre", text: "I can state that substances can spread out over time." },
+          { level: "uni", text: "I can describe an example of diffusion." },
+          { level: "multi", text: "I can describe how diffusion occurs in gases and liquids." },
+          { level: "rel", text: "I can explain diffusion using particle movement and collisions." },
+          { level: "ext", text: "I can apply diffusion to real-world contexts like smells or gas exchange." }
+        ]},
+      { title: "Gas Pressure", obj: "Describe how temperature and particle movement affect gas pressure.",
+        criteria: [
+          { level: "pre", text: "I can identify gas pressure as a force on container walls." },
+          { level: "uni", text: "I can describe how gas particles move faster when heated." },
+          { level: "multi", text: "I can relate particle collisions to pressure in a container." },
+          { level: "rel", text: "I can explain how changes in temperature affect gas pressure." },
+          { level: "ext", text: "I can apply the gas pressure model to explain effects in real containers (e.g. tyres, balloons)." }
+        ]}
+    ],
+    mcqs: [
+      { q: "In which state of matter are particles closest together and vibrating in fixed positions?", opts: ["Gas", "Liquid", "Solid", "Plasma"], ans: 2, exp: "In solids, particles are in regular arrangements, very close together, and vibrate about fixed positions." },
+      { q: "What happens to particles when a solid melts?", opts: ["They stop moving", "They gain energy and break free from fixed positions", "They lose energy and slow down", "They compress together"], ans: 1, exp: "When heated, particles gain kinetic energy. In melting, they overcome the forces holding them in fixed positions and become a liquid." },
+      { q: "What is diffusion?", opts: ["The movement of water through a membrane", "Particles moving from high to low concentration", "Particles cooling down", "A change of state"], ans: 1, exp: "Diffusion is the net movement of particles from an area of high concentration to an area of low concentration." },
+      { q: "Why does gas pressure increase when temperature rises?", opts: ["Particles get bigger", "Particles move faster and hit the walls harder and more often", "Particles slow down", "Particles compress together"], ans: 1, exp: "Higher temperature means particles move faster, so they collide with container walls more frequently and with greater force." },
+      { q: "On a heating curve, what does a flat section represent?", opts: ["The substance heating up", "A change of state occurring at constant temperature", "The substance cooling down", "An error in the data"], ans: 1, exp: "During a change of state (e.g. melting), energy is used to break bonds rather than raise temperature, so temperature stays constant." },
+      { q: "Which state of matter can be compressed easily?", opts: ["Solid", "Liquid", "Gas", "None of them"], ans: 2, exp: "Gases have large spaces between particles, so they can be compressed. Solids and liquids have particles already close together." },
+      { q: "Why does a smell spread across a room?", opts: ["Convection currents only", "Diffusion — particles move from high to low concentration", "The smell particles fall to the ground", "Osmosis"], ans: 1, exp: "Smell molecules diffuse through the air, moving from an area of high concentration (the source) to low concentration (across the room)." },
+      { q: "What is Brownian motion?", opts: ["Movement of waves", "Random motion of small particles caused by collision with invisible molecules", "The flow of liquids", "Vibration of solid particles"], ans: 1, exp: "Brownian motion is the random, erratic movement of visible particles (e.g. smoke) caused by invisible molecules colliding with them — evidence for particle theory." }
+    ],
+    shortAnswer: [
+      { q: "Compare the arrangement and movement of particles in solids, liquids and gases.", marks: 6, model: "Solid: particles in regular arrangement, very close together, vibrating in fixed positions (2). Liquid: particles close together but in random arrangement, free to move around each other (2). Gas: particles far apart in random arrangement, moving rapidly and randomly in all directions (2)." },
+      { q: "Explain, using particle theory, why liquids take the shape of their containers but solids do not.", marks: 3, model: "In solids, particles are held in fixed positions and can only vibrate — they cannot move past each other, so solids maintain a fixed shape (1). In liquids, particles have enough energy to move past each other (1), so they flow and take the shape of whatever container they are in (1)." },
+      { q: "Describe what happens to particles during evaporation. Explain why this process cools the remaining liquid.", marks: 4, model: "During evaporation, particles at the surface of a liquid gain enough energy to escape into the gas phase (1). Only the fastest-moving (highest energy) particles escape (1). This means the average energy of the remaining particles decreases (1), so the temperature of the liquid falls — this is why sweating cools the body (1)." },
+      { q: "Explain what gas pressure is and describe what happens to the pressure inside a sealed container when it is heated.", marks: 4, model: "Gas pressure is the force exerted on the walls of a container by gas particles colliding with the walls (1). When heated, particles gain kinetic energy and move faster (1). They collide with the walls more frequently and with greater force (1). Therefore pressure inside the container increases (1)." },
+      { q: "Explain what diffusion is and give two factors that affect how quickly it occurs.", marks: 4, model: "Diffusion is the movement of particles from an area of high concentration to low concentration (1). Factor 1: temperature — higher temperature means faster particle movement and faster diffusion (1). Factor 2: concentration gradient — a steeper gradient means faster diffusion (1). Factor 3 (bonus): state of matter — diffusion is faster in gases than liquids because particles are more spread out and move more freely (1)." }
+    ]
+  },
+  {
+    id: "ecosystems", label: "Ecosystems", code: "7D", teacher: "BSO", color: "#2d6b2d", icon: "🌿",
+    lessons: [
+      { title: "Food Chains and Webs", obj: "Construct and interpret food chains and food webs.",
+        criteria: [
+          { level: "pre", text: "I can identify producers and consumers in a food chain." },
+          { level: "uni", text: "I can describe how energy flows from one organism to another." },
+          { level: "multi", text: "I can construct food chains and webs using named organisms." },
+          { level: "rel", text: "I can explain how changes in one part of the web affect the rest." },
+          { level: "ext", text: "I can evaluate the impact of human activities on food chains and webs." }
+        ]},
+      { title: "Predator and Prey", obj: "Describe predator-prey relationships in ecosystems.",
+        criteria: [
+          { level: "pre", text: "I can identify a predator and its prey." },
+          { level: "uni", text: "I can describe one predator-prey relationship." },
+          { level: "multi", text: "I can describe how predator and prey populations affect each other." },
+          { level: "rel", text: "I can explain how these relationships help maintain balance in an ecosystem." },
+          { level: "ext", text: "I can analyse population graphs and suggest reasons for changes." }
+        ]},
+      { title: "Adaptations", obj: "Explain how structural and behavioural adaptations aid survival.",
+        criteria: [
+          { level: "pre", text: "I can identify a basic adaptation in an animal or plant." },
+          { level: "uni", text: "I can describe how a feature helps an organism survive." },
+          { level: "multi", text: "I can give multiple examples of adaptations and their benefits." },
+          { level: "rel", text: "I can explain the link between adaptations and habitats." },
+          { level: "ext", text: "I can evaluate how adaptation affects species survival in changing environments." }
+        ]},
+      { title: "Interdependence", obj: "Describe how organisms rely on each other for survival.",
+        criteria: [
+          { level: "pre", text: "I can name examples of organisms in a habitat." },
+          { level: "uni", text: "I can describe one way organisms interact (e.g. food, shelter)." },
+          { level: "multi", text: "I can describe several ways that organisms are dependent on each other." },
+          { level: "rel", text: "I can explain how changes to one population affect others." },
+          { level: "ext", text: "I can evaluate the importance of biodiversity and stable ecosystems." }
+        ]},
+      { title: "Human Impact", obj: "Evaluate the effects of human activity on ecosystems.",
+        criteria: [
+          { level: "pre", text: "I can list ways humans change the environment." },
+          { level: "uni", text: "I can describe how one activity affects living things." },
+          { level: "multi", text: "I can describe the impact of several human actions on ecosystems." },
+          { level: "rel", text: "I can explain how pollution, habitat destruction, and climate change affect biodiversity." },
+          { level: "ext", text: "I can propose actions to reduce human impact and support conservation." }
+        ]}
+    ],
+    mcqs: [
+      { q: "What is the correct term for an organism that makes its own food via photosynthesis?", opts: ["Consumer", "Predator", "Producer", "Decomposer"], ans: 2, exp: "Producers (plants) make their own food via photosynthesis. Consumers eat other organisms." },
+      { q: "In the food chain: Grass → Rabbit → Fox, what is the rabbit?", opts: ["Producer", "Primary consumer and prey", "Top predator", "Decomposer"], ans: 1, exp: "The rabbit is a primary consumer (eats the producer) and prey (eaten by the fox)." },
+      { q: "If the rabbit population suddenly increases, what would likely happen to the fox population?", opts: ["Fox population decreases", "Fox population stays the same", "Fox population increases", "Fox population disappears"], ans: 2, exp: "More rabbits = more food for foxes, so the fox population would increase." },
+      { q: "What does 'adaptation' mean in biology?", opts: ["A change in climate", "A feature that helps an organism survive in its environment", "Movement from one habitat to another", "A type of food chain"], ans: 1, exp: "An adaptation is a feature (structural, behavioural or physiological) that helps an organism survive and reproduce in its environment." },
+      { q: "What is biodiversity?", opts: ["The number of plants in an area", "The total variety of living organisms in an area", "The number of predators in a food web", "The amount of food available in an ecosystem"], ans: 1, exp: "Biodiversity refers to the variety of different species (and genes) within an ecosystem or region." },
+      { q: "Why is energy lost between each level of a food chain?", opts: ["Energy is destroyed", "Energy is used for movement, heat and other life processes", "Energy passes to the soil", "Energy returns to the Sun"], ans: 1, exp: "Not all energy is transferred — much is used for respiration (heat, movement). Only about 10% passes to the next level." },
+      { q: "What is meant by 'continuous variation'?", opts: ["Variation with only two distinct categories", "Variation that shows a range of values with no clear groups", "Variation caused only by genes", "Variation found only in animals"], ans: 1, exp: "Continuous variation (e.g. height, mass) shows a range of values. Discontinuous variation (e.g. blood group) has distinct categories." },
+      { q: "Why might using pesticides in a food chain be dangerous?", opts: ["They help all organisms grow", "They can accumulate in organisms and poison animals higher up the food chain", "They only kill insects", "They have no effect on the food web"], ans: 1, exp: "Pesticides can accumulate (bioaccumulate) through the food chain — organisms at the top accumulate high levels and can be poisoned." }
+    ],
+    shortAnswer: [
+      { q: "Using the food web from the 7D worksheet (grass → snowshoe hare → lynx), explain what would happen if the snowshoe hare population suddenly collapsed.", marks: 4, model: "The lynx would have less food, so the lynx population would decrease (1). With fewer lynx eating them, other prey populations (e.g. vole) might increase (1). With fewer hares eating the grass, the grass population might increase (1). This shows how interconnected food webs are — a change in one population affects many others (1)." },
+      { q: "Explain how a polar bear is adapted to survive in its habitat. Give at least three adaptations.", marks: 3, model: "Any three of: thick layer of blubber (fat) for insulation against cold (1); white fur for camouflage against snow (1); large paws to spread weight on ice and for swimming (1); small ears to reduce heat loss (1); non-slip paw pads for grip on ice (1)." },
+      { q: "Explain the difference between continuous and discontinuous variation. Give an example of each.", marks: 4, model: "Continuous variation shows a range of values with no distinct groups (1), e.g. height or mass (1). Discontinuous variation has distinct categories with no intermediate values (1), e.g. blood group (A, B, AB, O) or ability to roll tongue (1)." },
+      { q: "Explain why not all the energy in a producer is available to a primary consumer.", marks: 3, model: "Plants use energy for their own life processes including respiration (1). Energy is lost as heat during respiration (1). Some parts of the plant (e.g. roots, tough stems) cannot be digested, so that energy is not transferred (1)." },
+      { q: "Explain what interdependence means in an ecosystem. Give two examples of organisms depending on each other.", marks: 4, model: "Interdependence means organisms in an ecosystem rely on each other for survival (1). Example 1: bees pollinate flowering plants — without bees the plants cannot reproduce, without plants bees have no nectar (1). Example 2: predators depend on prey for food; if prey disappears, predators starve (1). Removing one species can therefore have knock-on effects throughout the whole ecosystem (1)." }
+    ]
+  }
+];
+
+const YOUTUBE = {
+  acids: [
+    { title: "Acids and Alkalis — KS3 Chemistry", channel: "Cognito", url: "https://www.youtube.com/watch?v=0DiNDdBKoYY", desc: "Full KS3 overview of acids, alkalis, pH scale and indicators." },
+    { title: "The pH Scale", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=0DiNDdBKoYY", desc: "What the pH scale means and how to use it." },
+    { title: "Neutralisation Reactions", channel: "BBC Bitesize", url: "https://www.youtube.com/watch?v=xT2_EhFNMjM", desc: "How acids and alkalis neutralise each other — with word equations." },
+    { title: "Everyday Acids and Alkalis", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=LS67vS10O5Y", desc: "Real-world examples of neutralisation — indigestion, tooth decay, farming." }
+  ],
+  cells: [
+    { title: "Animal and Plant Cells — KS3", channel: "Cognito", url: "https://www.youtube.com/watch?v=8IlzKri08kU", desc: "Structure and function of plant and animal cells explained clearly." },
+    { title: "Using a Microscope", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=Ll7S7mKMDpg", desc: "How to use a light microscope and calculate magnification." },
+    { title: "Specialised Cells", channel: "Cognito", url: "https://www.youtube.com/watch?v=8IlzKri08kU", desc: "How cells are adapted for specific functions — sperm, nerve, red blood cells." },
+    { title: "Cells, Tissues and Organs", channel: "BBC Bitesize", url: "https://www.youtube.com/watch?v=MFhPRzeTNq4", desc: "The hierarchy from cells to organ systems explained with examples." }
+  ],
+  forces: [
+    { title: "Forces — KS3 Physics", channel: "Cognito", url: "https://www.youtube.com/watch?v=5SSVdMJDLlo", desc: "Contact and non-contact forces, balanced and unbalanced forces." },
+    { title: "Speed Calculations and Distance-Time Graphs", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=K4KDLWENXm0", desc: "How to calculate speed and read distance-time graphs." },
+    { title: "Friction and Air Resistance", channel: "BBC Bitesize", url: "https://www.youtube.com/watch?v=FOsHxWBRRaI", desc: "How friction and air resistance affect motion — with real examples." },
+    { title: "Balanced and Unbalanced Forces", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=LvRpMcNE7ok", desc: "What happens when forces are balanced or unbalanced — Newton's laws." }
+  ],
+  muscles: [
+    { title: "The Skeleton and Muscles — KS3", channel: "Cognito", url: "https://www.youtube.com/watch?v=Uw7GARMsHZk", desc: "Functions of the skeleton, types of joints, and antagonistic muscles." },
+    { title: "The Circulatory System", channel: "Cognito", url: "https://www.youtube.com/watch?v=X9ZZ6tcxArI", desc: "Heart, blood vessels and circulation explained for KS3." },
+    { title: "Components of Blood", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=46Zy8_Bkztk", desc: "Red blood cells, white blood cells, platelets and plasma — functions explained." },
+    { title: "Antagonistic Muscle Pairs", channel: "BBC Bitesize", url: "https://www.youtube.com/watch?v=Uw7GARMsHZk", desc: "How muscles work in pairs — biceps and triceps as an example." }
+  ],
+  particles: [
+    { title: "States of Matter — KS3", channel: "Cognito", url: "https://www.youtube.com/watch?v=VRtS0jyMuCQ", desc: "Solids, liquids and gases explained using particle theory." },
+    { title: "Changes of State", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=9GNfHyQ0sFg", desc: "Melting, boiling, condensing and freezing — particle model explained." },
+    { title: "Diffusion", channel: "Cognito", url: "https://www.youtube.com/watch?v=FsuBqMdFc2M", desc: "What diffusion is and why it happens — with real-world examples." },
+    { title: "Gas Pressure and Particle Theory", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=9GNfHyQ0sFg", desc: "How particles cause gas pressure and how temperature affects it." }
+  ],
+  ecosystems: [
+    { title: "Food Chains and Food Webs — KS3", channel: "Cognito", url: "https://www.youtube.com/watch?v=CKJj0mCkV4Y", desc: "Producers, consumers, food chains and food webs explained." },
+    { title: "Adaptations", channel: "FuseSchool", url: "https://www.youtube.com/watch?v=oJFLI3OSDDE", desc: "How animals and plants are adapted to their environments." },
+    { title: "Predator-Prey Relationships", channel: "BBC Bitesize", url: "https://www.youtube.com/watch?v=HcHPeGSrtyI", desc: "How predator and prey populations affect each other over time." },
+    { title: "Human Impact on Ecosystems", channel: "TED-Ed", url: "https://www.youtube.com/watch?v=5eTCZ9OOXZ0", desc: "How human activities affect biodiversity and ecosystem balance." }
+  ]
+};
+
+const TOPIC_BG = { acids:"#e6f4ed", cells:"#e8f0fc", forces:"#f0eafa", muscles:"#fdeaea", particles:"#e8f4e8", ecosystems:"#e8f4e8" };
+const SOLO_LABELS = {
+  pre: { label: "Prestructural", cls: "tag-pre" }, uni: { label: "Unistructural", cls: "tag-uni" },
+  multi: { label: "Multistructural", cls: "tag-multi" }, rel: { label: "Relational", cls: "tag-rel" },
+  ext: { label: "Extended Abstract", cls: "tag-ext" }
+};
+
+function rsQ(id, label, single=false) {
+  return `<div><div class="rs-q">${label}</div><textarea class="rs-input${single?' single':''}" rows="${single?1:2}"></textarea></div>`;
+}
+function rsReveal(id, answer) {
+  const uid = 'rsrev_' + Math.random().toString(36).slice(2);
+  return `<button class="rs-reveal-btn" onclick="document.getElementById('${uid}').classList.toggle('show');this.textContent=this.textContent.includes('Reveal')?'Hide answer':'Reveal answer'">Reveal answer</button>
+  <div class="rs-answer" id="${uid}"><strong>Model Answer</strong>${answer}</div>`;
+}
+
+function buildRevision(t) {
+  const spreads = { acids: buildRevAcids, cells: buildRevCells, forces: buildRevForces, muscles: buildRevMuscles, particles: buildRevParticles, ecosystems: buildRevEcosystems };
+  return `<div class="rs-intro">Complete this revision spread first, then reveal model answers to check. Use your notes or textbook if you need help.</div>` + (spreads[t.id] ? spreads[t.id]() : '<p>Coming soon.</p>');
+}
+
+function buildRevAcids() {
+  return `<div class="rs-grid">
+  <div class="rs-card">
+    <h3>Hazards & Safety</h3>
+    ${rsQ('a1','What does the skull/crossbones hazard symbol mean?',true)}
+    ${rsQ('a2','What does the flame hazard symbol mean?',true)}
+    <div class="rs-q">Define these words:</div>
+    <table class="rs-table"><thead><tr><th>Word</th><th>Definition</th></tr></thead><tbody>
+      ${['Risk','Hazard','Precaution'].map(w=>`<tr><td style="padding:6px 10px;font-weight:500">${w}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    <div class="rs-q">3 lab safety rules:</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    ${rsReveal('a_haz','Skull = toxic/poisonous. Flame = flammable. Risk = likelihood of harm. Hazard = something that can cause harm. Precaution = action taken to reduce risk. Lab rules: wear goggles, no running, tie back hair, follow teacher instructions.')}
+  </div>
+  <div class="rs-card">
+    <h3>pH Scale & Indicators</h3>
+    <div class="rs-q">Complete the indicator table:</div>
+    <table class="rs-table"><thead><tr><th></th><th>Litmus colour</th><th>Universal indicator colour</th></tr></thead><tbody>
+      ${['Acid','Neutral','Alkali'].map(r=>`<tr><td style="padding:6px 10px;font-weight:500">${r}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    <div class="rs-q">Place these on the pH scale (write their pH):</div>
+    <table class="rs-table"><thead><tr><th>Substance</th><th>pH</th></tr></thead><tbody>
+      ${['Water','Toothpaste','Lemon juice','Oven cleaner','Rain water','Shampoo'].map(s=>`<tr><td style="padding:6px 10px;font-size:12px">${s}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('a_ph','Acid: litmus=red, UI=red/orange. Neutral: litmus=purple, UI=green. Alkali: litmus=blue, UI=blue/purple. Water≈7, Toothpaste≈8, Lemon juice≈2, Oven cleaner≈13, Rain water≈5.6, Shampoo≈6-7.')}
+  </div>
+  <div class="rs-card">
+    <h3>Neutralisation</h3>
+    ${rsQ('a3','Describe what neutralisation is.',true)}
+    <div class="rs-fill">Acid + Alkali → <input type="text" class="wide"> + <input type="text" class="wide"></div>
+    <div class="rs-q">Complete the word equations:</div>
+    <div class="rs-fill">
+      Lithium hydroxide + hydrochloric acid → <input type="text" class="wide"> + <input type="text" class="short"><br>
+      <input type="text" class="wide"> + sulfuric acid → sodium sulfate + <input type="text" class="short">
+    </div>
+    <div class="rs-q">Name of salt produced by each acid:</div>
+    <table class="rs-table"><thead><tr><th>Acid</th><th>Salt type</th></tr></thead><tbody>
+      ${['Hydrochloric','Sulfuric','Nitric'].map(a=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${a}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('a_neut','Neutralisation = acid and alkali react to cancel each other out. Acid + alkali → salt + water. Lithium hydroxide + HCl → lithium chloride + water. Sodium hydroxide + sulfuric acid → sodium sulfate + water. HCl→chloride, H₂SO₄→sulfate, HNO₃→nitrate.')}
+  </div>
+  <div class="rs-card">
+    <h3>Everyday Neutralisation</h3>
+    <div class="rs-q">List 3 everyday uses of neutralisation:</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    ${rsQ('a4','Why do antacids help with indigestion?')}
+    ${rsQ('a5','Why is toothpaste alkaline?')}
+    ${rsQ('a6','Bee stings are acidic, wasp stings are alkaline. How are they treated differently?')}
+    ${rsReveal('a_every','Uses: indigestion treatment, treating bee/wasp stings, farming (adding lime to acidic soil), toothpaste. Antacids = alkalis that neutralise excess stomach acid. Toothpaste = alkaline to neutralise acids from mouth bacteria. Bee sting (acid) → treat with alkali (bicarbonate soda). Wasp sting (alkali) → treat with acid (vinegar).')}
+  </div>
+</div>`;
+}
+
+function buildRevCells() {
+  return `<div class="rs-grid">
+  <div class="rs-card">
+    <h3>Cell Structure & Function</h3>
+    <div class="rs-q">Seven life processes (MRS NERG):</div>
+    <div class="rs-numbered">
+      ${[1,2,3,4,5,6,7].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    </div>
+    <div class="rs-q">Cell part functions:</div>
+    <table class="rs-table"><thead><tr><th>Part</th><th>Function</th></tr></thead><tbody>
+      ${[['Nucleus',''],['Cytoplasm',''],['Cell membrane',''],['Cell wall',''],['Mitochondria',''],['Chloroplasts',''],['Vacuole','']].map(([p])=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${p}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('c_cell','MRS NERG: Movement, Reproduction, Sensitivity, Nutrition, Excretion, Respiration, Growth. Nucleus=controls cell/stores DNA. Cytoplasm=where reactions happen. Cell membrane=controls entry/exit. Cell wall=support (plant only). Mitochondria=respiration/energy. Chloroplasts=photosynthesis (plant only). Vacuole=stores cell sap (plant only).')}
+  </div>
+  <div class="rs-card">
+    <h3>Plant vs Animal Cells</h3>
+    ${rsQ('c1','Compare and contrast animal and plant cells:')}
+    <table class="rs-table"><thead><tr><th>Feature</th><th>Animal cell</th><th>Plant cell</th></tr></thead><tbody>
+      ${['Cell wall','Chloroplasts','Vacuole','Nucleus','Cell membrane','Cytoplasm'].map(f=>`<tr><td style="padding:6px 10px;font-size:12px;font-weight:500">${f}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('c_comp','Cell wall: ✗ animal / ✓ plant. Chloroplasts: ✗ / ✓. Vacuole: ✗ (small) / ✓ (large). Nucleus: ✓ / ✓. Cell membrane: ✓ / ✓. Cytoplasm: ✓ / ✓.')}
+  </div>
+  <div class="rs-card">
+    <h3>Tissues, Organs & Systems</h3>
+    ${rsQ('c2','Define: tissue',true)}
+    ${rsQ('c3','Define: organ system',true)}
+    <div class="rs-q">Match organs to their function:</div>
+    <table class="rs-table"><thead><tr><th>Organ</th><th>Function</th></tr></thead><tbody>
+      ${[['Brain',''],['Heart',''],['Lungs',''],['Stomach',''],['Small intestine',''],['Kidneys',''],['Liver','']].map(([o])=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${o}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    <div class="rs-q">Complete the organ systems table:</div>
+    <table class="rs-table"><thead><tr><th>System</th><th>Organs</th><th>Function</th></tr></thead><tbody>
+      ${[['Circulatory','Heart, blood vessels',''],['Digestive','','Breaks up and absorbs food'],['Urinary','Kidneys, bladder',''],['Nervous','','Allows sensing'],['Locomotor','','']].map(([s,o,f])=>`<tr><td style="padding:5px 8px;font-size:11px;font-weight:500">${s}</td><td><input type="text" style="width:100%;border:none;padding:5px;font-family:var(--font);font-size:11px;background:transparent" value="${o}"></td><td><input type="text" style="width:100%;border:none;padding:5px;font-family:var(--font);font-size:11px;background:transparent" value="${f}"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('c_sys','Tissue = group of similar cells. Organ system = group of organs working together. Brain=control. Heart=pump blood. Lungs=gas exchange. Stomach=digest protein. Small intestine=absorb nutrients. Kidneys=filter blood/make urine. Liver=makes bile/detoxifies.')}
+  </div>
+  <div class="rs-card">
+    <h3>Microscopes & Method</h3>
+    ${rsQ('c4','Write the method for preparing an onion cell slide:')}
+    <div class="rs-fill">Magnification = eyepiece lens (<input type="text" class="short">) × objective lens (<input type="text" class="short">)</div>
+    ${rsQ('c5','Why is a robot that moves not classed as a living thing?')}
+    ${rsReveal('c_mic','Method: peel thin layer of onion skin → place on slide → add iodine stain → lower coverslip carefully → view under microscope starting at lowest magnification → focus with coarse then fine adjustment. Magnification = eyepiece × objective. Robot: cannot reproduce, grow, or carry out all 7 life processes.')}
+  </div>
+</div>`;
+}
+
+function buildRevForces() {
+  return `<div class="rs-grid">
+  <div class="rs-card">
+    <h3>Types of Forces</h3>
+    ${rsQ('f1','What is a force?',true)}
+    ${rsQ('f2','Difference between contact and non-contact forces?',true)}
+    <table class="rs-table"><thead><tr><th>Contact forces</th><th>Non-contact forces</th></tr></thead><tbody>
+      ${[1,2,3].map(()=>`<tr><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    <div class="rs-fill">Unit of force: <input type="text" class="short"> &nbsp; Symbol: <input type="text" class="short"></div>
+    ${rsReveal('f_types','Force = push or pull that changes motion or shape. Contact: friction, normal reaction, tension, air resistance. Non-contact: gravity, magnetism, electrostatic. Unit = Newtons (N).')}
+  </div>
+  <div class="rs-card">
+    <h3>Weight, Mass & Springs</h3>
+    ${rsQ('f3','Difference between weight and mass?')}
+    <div class="rs-fill">Weight (N) = mass (kg) × <input type="text" class="wide"><br>
+    Weight of 5 kg object on Earth = <input type="text" class="short"> N</div>
+    <div class="rs-q">Define these words:</div>
+    <table class="rs-table"><thead><tr><th>Word</th><th>Definition</th></tr></thead><tbody>
+      ${['Stretched','Compressed','Elastic','Extension'].map(w=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${w}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsQ('f4','What affects the amount of stretch or compression? (2 things)')}
+    ${rsReveal('f_mass','Mass = amount of matter (kg, stays same). Weight = gravitational force (N, changes with gravity). Weight = mass × g. 5 × 10 = 50 N. Stretched = pulled longer. Compressed = squashed shorter. Elastic = returns to original shape. Extension = increase in length. Factors: size of force, stiffness of material.')}
+  </div>
+  <div class="rs-card">
+    <h3>Friction & Pressure</h3>
+    ${rsQ('f5','Describe what friction is.',true)}
+    ${rsQ('f6','One useful situation for friction:',true)}
+    ${rsQ('f7','One situation where friction is not useful:',true)}
+    ${rsQ('f8','How can friction be reduced?',true)}
+    <div class="rs-q">3 effects of friction between moving objects:</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    <div class="rs-fill">Pressure = <input type="text" class="wide"> &nbsp; Units: <input type="text" class="short"><br>
+    Pressure from 5N on 2m² = <input type="text" class="short"> Pa</div>
+    ${rsReveal('f_fric','Friction = contact force opposing motion between surfaces. Useful: car brakes, shoe grip. Not useful: engine parts wearing down. Reduce: lubricants/oil, smooth surfaces, streamlining. Effects: heat, wear, slowing objects. Pressure = force ÷ area (Pa). 5÷2 = 2.5 Pa.')}
+  </div>
+  <div class="rs-card">
+    <h3>Balanced Forces & Speed</h3>
+    ${rsQ('f9','What are balanced forces?',true)}
+    ${rsQ('f10','What are unbalanced forces?',true)}
+    <div class="rs-q">What happens in each scenario?</div>
+    <table class="rs-table"><thead><tr><th>Scenario</th><th>What happens?</th></tr></thead><tbody>
+      <tr><td style="padding:6px 8px;font-size:12px">10N ← box → 10N</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>
+      <tr><td style="padding:6px 8px;font-size:12px">10N ← box → 14N</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>
+      <tr><td style="padding:6px 8px;font-size:12px">10N ← box (no force right)</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>
+    </tbody></table>
+    <div class="rs-fill">Speed = <input type="text" class="wide"> &nbsp; Units: <input type="text" class="short"></div>
+    ${rsReveal('f_bal','Balanced = equal forces → no change in motion (stays still or constant speed). Unbalanced = unequal forces → acceleration. 10/10: stays still or constant speed. 10/14: accelerates to the right (14N side). 10N only: accelerates to the left. Speed = distance ÷ time (m/s).')}
+  </div>
+</div>`;
+}
+
+function buildRevMuscles() {
+  return `<div class="rs-grid">
+  <div class="rs-card">
+    <h3>Skeleton & Bones</h3>
+    <div class="rs-q">Three uses of the skeleton:</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    ${rsQ('m1','Are bones living or not? Explain.')}
+    ${rsQ('m2','Why are bones strong but light?',true)}
+    <div class="rs-q">Define these joint-related terms:</div>
+    <table class="rs-table"><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+      ${['Tendons','Ligaments','Cartilage','Flexible joint'].map(t=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${t}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('m_skel','Uses: support body, protect organs (e.g. skull protects brain), allow movement. Bones ARE living — they contain living cells (osteoblasts/osteocytes), grow and repair. Bones: hollow inside with spongy bone + hard compact bone = strong but lightweight. Tendons=muscle to bone. Ligaments=bone to bone. Cartilage=cushions joints. Flexible joint=allows movement.')}
+  </div>
+  <div class="rs-card">
+    <h3>Muscles in Action</h3>
+    ${rsQ('m3','Describe what antagonistic pairs are and how they allow movement:')}
+    ${rsQ('m4','Explain why muscle cells have lots of mitochondria.',true)}
+    ${rsQ('m5','Describe how the body controls muscle movement.',true)}
+    <div class="rs-q">Two types of bone tissue:</div>
+    <div class="rs-numbered-item"><span>1.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>
+    <div class="rs-numbered-item"><span>2.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>
+    ${rsReveal('m_musc','Antagonistic pairs: muscles work in pairs — when one contracts the other relaxes. Biceps contracts → arm bends → triceps relaxes. Triceps contracts → arm straightens → biceps relaxes. Muscle cells have many mitochondria because they need lots of energy (from respiration) for contraction. Brain sends nerve impulses → motor neurons → muscles contract. Bone tissue: compact (hard outer layer) and spongy (lighter inner layer).')}
+  </div>
+  <div class="rs-card">
+    <h3>Blood & Circulation</h3>
+    <div class="rs-q">Components of blood and their functions:</div>
+    <table class="rs-table"><thead><tr><th>Component</th><th>Function</th></tr></thead><tbody>
+      ${[['Plasma',''],['Red blood cells',''],['White blood cells','Fight infections'],['Platelets','']].map(([c,f])=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${c}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent" placeholder="${f}"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsQ('m6','Where are red blood cells made?',true)}
+    ${rsQ('m7','Describe how the heart pumps blood around the body.')}
+    ${rsQ('m8','Similarities and differences between arteries and veins?')}
+    ${rsReveal('m_blood','Plasma: liquid transporting cells, nutrients, hormones, waste. Red blood cells: carry oxygen (haemoglobin). White blood cells: fight infection. Platelets: clotting. Made in bone marrow. Heart: right side pumps deoxygenated blood to lungs; left side pumps oxygenated blood to body. Arteries: thick walls, high pressure, carry blood away from heart. Veins: thinner walls, valves, carry blood back to heart.')}
+  </div>
+  <div class="rs-card">
+    <h3>Gas Exchange & Respiration</h3>
+    ${rsQ('m9','Why is oxygen needed in the body?',true)}
+    ${rsQ('m10','How does oxygen get from the atmosphere into your cells?')}
+    ${rsQ('m11','State the waste product of respiration and how it leaves the body.',true)}
+    <div class="rs-q">Define these breathing terms:</div>
+    <table class="rs-table"><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+      ${['Breathing','Contract','Relax','Tissue','Muscle tissue'].map(t=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${t}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('m_gas','Oxygen needed for aerobic respiration to release energy from glucose. Oxygen pathway: breathe in → enters lungs → diffuses across alveoli into blood → carried by red blood cells to cells. CO₂ is waste product — diffuses from cells into blood → transported to lungs → breathed out. Breathing = movement of air in/out. Contract = muscle shortens. Relax = muscle lengthens. Tissue = group of similar cells. Muscle tissue = cells that contract.')}
+  </div>
+</div>`;
+}
+
+function buildRevParticles() {
+  return `<div class="rs-grid">
+  <div class="rs-card">
+    <h3>States of Matter</h3>
+    <div class="rs-q">Three states of matter:</div>
+    <div class="rs-fill"><input type="text" class="short"> &nbsp; <input type="text" class="short"> &nbsp; <input type="text" class="short"></div>
+    <div class="rs-q">Complete the properties table:</div>
+    <table class="rs-table"><thead><tr><th>Property</th><th>Solid</th><th>Liquid</th><th>Gas</th></tr></thead><tbody>
+      ${['Particle arrangement','Particle movement','Can it flow?','Can it be compressed?','Fixed shape?'].map(p=>`<tr><td style="padding:5px 8px;font-size:11px;font-weight:500">${p}</td><td><input type="text" style="width:100%;border:none;padding:4px;font-family:var(--font);font-size:11px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:4px;font-family:var(--font);font-size:11px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:4px;font-family:var(--font);font-size:11px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('p_states','Solid, liquid, gas. Solid: regular/close/vibrate in place/no/no/yes. Liquid: random/close/slide past/no/yes/no. Gas: random/far apart/move freely/yes/yes/no.')}
+  </div>
+  <div class="rs-card">
+    <h3>Changes of State</h3>
+    <div class="rs-q">Name each change of state:</div>
+    <div class="rs-fill">
+      Solid → liquid = <input type="text" class="wide"><br>
+      Liquid → gas = <input type="text" class="wide"><br>
+      Gas → liquid = <input type="text" class="wide"><br>
+      Liquid → solid = <input type="text" class="wide">
+    </div>
+    ${rsQ('p1','What happens to particles when a solid melts? (particle model)')}
+    ${rsQ('p2','Why does a flat section appear on a heating curve at the melting point?')}
+    ${rsQ('p3','What is Brownian motion? What does it tell us?')}
+    ${rsReveal('p_change','Solid→liquid=melting. Liquid→gas=evaporation/boiling. Gas→liquid=condensation. Liquid→solid=freezing/solidification. Melting: particles gain energy, vibrate more until they break free from fixed positions. Flat section: energy is used to break bonds (change state) not raise temperature. Brownian motion: random movement of particles caused by invisible molecules colliding with them — evidence for particle theory.')}
+  </div>
+  <div class="rs-card">
+    <h3>Diffusion</h3>
+    ${rsQ('p4','Define diffusion.',true)}
+    <div class="rs-q">Three examples of diffusion:</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    ${rsQ('p5','Why is diffusion faster in gases than liquids?')}
+    ${rsQ('p6','How could you increase the rate of diffusion in a liquid?',true)}
+    ${rsReveal('p_diff','Diffusion = net movement of particles from high to low concentration. Examples: smell spreading across a room, food colouring spreading in water, oxygen moving into blood in lungs. Gases: particles are far apart and move faster → diffuse more quickly. Increase rate: raise temperature (particles move faster), stir the liquid, increase concentration difference.')}
+  </div>
+  <div class="rs-card">
+    <h3>Gas Pressure</h3>
+    <div class="rs-q">Define these terms:</div>
+    <table class="rs-table"><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+      ${['Air pressure','Vacuum'].map(t=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${t}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsQ('p7','Explain how air pressure keeps a car tyre inflated.')}
+    ${rsQ('p8','What would happen if you removed all air from inside a metal can? Explain using particle theory.')}
+    ${rsReveal('p_press','Air pressure = force exerted by air particles hitting a surface. Vacuum = space with no particles/no pressure. Tyre: compressed air inside hits walls repeatedly → creates outward pressure → keeps tyre inflated against road. Metal can: inside pressure drops to zero → atmospheric pressure outside is greater → can is crushed inward.')}
+  </div>
+</div>`;
+}
+
+function buildRevEcosystems() {
+  return `<div class="rs-grid">
+  <div class="rs-card">
+    <h3>Variation</h3>
+    ${rsQ('e1','What does the word variation mean?',true)}
+    <div class="rs-q">Sort into continuous or discontinuous:</div>
+    <table class="rs-table"><thead><tr><th>Continuous</th><th>Discontinuous</th></tr></thead><tbody>
+      ${[1,2,3].map(()=>`<tr><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsQ('e2','What are inherited characteristics? Give 3 examples.',true)}
+    ${rsQ('e3','Give an example of environmental variation.',true)}
+    ${rsReveal('e_var','Variation = differences between individuals. Continuous (range): height, mass, length of hair. Discontinuous (categories): blood group, eye colour, tongue rolling, having a tattoo/scar. Inherited: eye colour, blood group, hair colour. Environmental: scars, tattoos, language spoken, body mass (partly).')}
+  </div>
+  <div class="rs-card">
+    <h3>Key Ecosystem Definitions</h3>
+    <table class="rs-table"><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>
+      ${['Ecosystem','Habitat','Community','Population','Adaptation','Biodiversity'].map(t=>`<tr><td style="padding:6px 10px;font-weight:500;font-size:12px">${t}</td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsReveal('e_defs','Ecosystem = community of organisms plus their non-living environment. Habitat = place where an organism lives. Community = all the organisms in a habitat. Population = all individuals of one species in an area. Adaptation = feature helping survival. Biodiversity = variety of species in an area.')}
+  </div>
+  <div class="rs-card">
+    <h3>Food Chains & Webs</h3>
+    ${rsQ('e4','Write a food chain using: grass, rabbit, fox. Label producer, primary consumer, secondary consumer.')}
+    <div class="rs-q">Resources animals compete for (3):</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    <div class="rs-q">Resources plants compete for (3):</div>
+    ${[1,2,3].map(i=>`<div class="rs-numbered-item"><span>${i}.</span><input type="text" style="flex:1;border:none;border-bottom:1.5px solid var(--accent);background:transparent;padding:4px;font-family:var(--font);font-size:13px"></div>`).join('')}
+    ${rsQ('e5','Why are organisms in a food web interdependent?',true)}
+    ${rsReveal('e_food','Grass (producer) → rabbit (primary consumer/herbivore) → fox (secondary consumer/carnivore). Animals compete for: food, water, territory/shelter, mates. Plants compete for: light, water, minerals/nutrients, space. Interdependent = rely on each other — remove one species and others are affected.')}
+  </div>
+  <div class="rs-card">
+    <h3>Adaptations & Energy</h3>
+    ${rsQ('e6','State what adaptation means and give 3 adaptations of a polar bear:')}
+    <table class="rs-table"><thead><tr><th>Daily changes (adaptations)</th><th>Seasonal changes (adaptations)</th></tr></thead><tbody>
+      ${[1,2,3].map(()=>`<tr><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td><td><input type="text" style="width:100%;border:none;padding:6px;font-family:var(--font);font-size:12px;background:transparent"></td></tr>`).join('')}
+    </tbody></table>
+    ${rsQ('e7','Explain why not all energy is passed on in a food chain.')}
+    ${rsQ('e8','Why are pesticides dangerous in food chains?')}
+    ${rsReveal('e_adapt','Adaptation = feature aiding survival. Polar bear: white fur (camouflage), thick blubber (insulation), large paws (spread weight/swimming), small ears (reduce heat loss). Daily: nocturnal behaviour, opening/closing stomata. Seasonal: hibernation, migration, fur colour change. Energy lost: used in respiration, heat, movement, undigested material. Pesticides: bioaccumulate up food chain — top predators get highest concentrations and can be poisoned.')}
+  </div>
+</div>`;
+}
+
+const checks = {}, mcqScores = {}, mcqAnswered = {};
+const SOLO_LABELS2 = { pre:{label:"Prestructural",cls:"tag-pre"}, uni:{label:"Unistructural",cls:"tag-uni"}, multi:{label:"Multistructural",cls:"tag-multi"}, rel:{label:"Relational",cls:"tag-rel"}, ext:{label:"Extended Abstract",cls:"tag-ext"} };
+
+function buildNav() {
+  const nav = document.getElementById("topicNav");
+  TOPICS.forEach((t,i) => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (i===0?" active":"");
+    btn.dataset.topic = t.id;
+    btn.innerHTML = `<span style="font-size:16px">${t.icon}</span> ${t.label}`;
+    btn.onclick = () => switchTopic(t.id);
+    nav.appendChild(btn);
+  });
+}
+
+function buildPanels() {
+  const main = document.getElementById("topicPanels");
+  TOPICS.forEach((t,ti) => {
+    const panel = document.createElement("div");
+    panel.className = "topic-panel" + (ti===0?" active":"");
+    panel.id = "panel-" + t.id;
+    panel.innerHTML = `
+      <div class="topic-overview" style="border-left:4px solid ${t.color}">
+        <div class="topic-icon-lg" style="background:${TOPIC_BG[t.id]||'#f0f0f0'}">${t.icon}</div>
+        <div class="topic-meta"><h2>${t.label}</h2><p>Code: ${t.code} &nbsp;·&nbsp; Teacher: ${t.teacher} &nbsp;·&nbsp; ${t.lessons.length} lessons &nbsp;·&nbsp; ${t.mcqs.length} MCQs &nbsp;·&nbsp; ${t.shortAnswer.length} short answer questions</p></div>
+      </div>
+      <div class="section-tabs">
+        <button class="sec-btn active" onclick="switchSection('${t.id}','solo',this)">📋 Self-Assessment</button>
+        <button class="sec-btn" onclick="switchSection('${t.id}','rev',this)">📝 Revision Spread</button>
+        <button class="sec-btn" onclick="switchSection('${t.id}','mcq',this)">🎯 Multiple Choice</button>
+        <button class="sec-btn" onclick="switchSection('${t.id}','sa',this)">✏️ Short Answer</button>
+        <button class="sec-btn" onclick="switchSection('${t.id}','yt',this)">▶ Watch</button>
+        <button class="sec-btn" onclick="switchSection('${t.id}','sum',this)">📤 My Summary</button>
+      </div>
+      <div id="${t.id}-solo" class="section-panel active">${buildSolo(t)}</div>
+      <div id="${t.id}-rev" class="section-panel">${buildRevision(t)}</div>
+      <div id="${t.id}-mcq" class="section-panel">${buildMCQ(t)}</div>
+      <div id="${t.id}-sa" class="section-panel">${buildSA(t)}</div>
+      <div id="${t.id}-yt" class="section-panel">${buildYoutube(t)}</div>
+      <div id="${t.id}-sum" class="section-panel">${buildSummary(t)}</div>`;
+    main.appendChild(panel);
+  });
+}
+
+function buildSolo(t) {
+  let html = `<div class="solo-intro">Rate yourself against each learning objective. Check the box when confident. Aim to reach <strong>Relational</strong> or <strong>Extended Abstract</strong>.</div>`;
+  t.lessons.forEach((lesson,li) => {
+    html += `<div class="lesson-block"><div class="lesson-progress"><div class="lesson-progress-bar" id="prog-${t.id}-${li}" style="width:0%"></div></div>
+    <div class="lesson-header"><span class="lesson-num-badge">L${li+1}</span>${lesson.title}<span style="font-size:12px;color:var(--muted);font-weight:400;margin-left:4px">— ${lesson.obj}</span></div>
+    <div class="solo-criteria">`;
+    lesson.criteria.forEach((c,ci) => {
+      const tag = SOLO_LABELS2[c.level];
+      html += `<label class="criterion" style="cursor:pointer"><div class="solo-check" id="chk-${t.id}-${li}-${ci}" onclick="toggleCheck('${t.id}',${li},${ci},${lesson.criteria.length})"></div><div class="criterion-text">${c.text}</div><span class="solo-tag ${tag.cls}">${tag.label}</span></label>`;
+    });
+    html += `</div></div>`;
+  });
+  return html;
+}
+
+function buildMCQ(t) {
+  let html = `<div class="score-bar"><div class="score-pill" id="mcq-score-${t.id}">Score: —</div><button class="reset-btn" onclick="resetMCQ('${t.id}')">Reset questions</button></div>`;
+  t.mcqs.forEach((q,qi) => {
+    html += `<div class="mcq-block" id="mcq-${t.id}-${qi}"><div class="mcq-q"><span class="qnum">Q${qi+1}</span>${q.q}</div><div class="mcq-options">`;
+    q.opts.forEach((opt,oi) => { html += `<button class="mcq-opt" onclick="answerMCQ('${t.id}',${qi},${oi},${q.ans})">${String.fromCharCode(65+oi)}. ${opt}</button>`; });
+    html += `</div><div class="mcq-feedback" id="mcq-fb-${t.id}-${qi}"></div></div>`;
+  });
+  return html;
+}
+
+function buildSA(t) {
+  let html = `<div class="solo-intro" style="margin-bottom:16px">Write your answer in full sentences, then reveal the model answer and rate yourself.</div>`;
+  t.shortAnswer.forEach((q,qi) => {
+    html += `<div class="sa-block"><div class="sa-q"><span class="qnum" style="display:inline-block;background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:600;font-family:var(--mono);padding:1px 7px;border-radius:4px;margin-right:8px">Q${qi+1}</span>${q.q}</div>
+    <div class="sa-hint">[${q.marks} marks]</div>
+    <textarea class="sa-input" id="sa-input-${t.id}-${qi}" placeholder="Write your answer here…"></textarea>
+    <div class="sa-actions"><button class="btn btn-primary" onclick="showModel('${t.id}',${qi})">Reveal model answer</button><button class="btn btn-ghost" onclick="clearSA('${t.id}',${qi})">Clear</button></div>
+    <div class="model-answer" id="model-${t.id}-${qi}"><strong>Model Answer</strong>${q.model}</div>
+    <div class="self-rate" id="rate-${t.id}-${qi}"><span>How did you do?</span>
+      <button class="rate-btn rate-got" onclick="rateSA('${t.id}',${qi},'got')">✓ Got it</button>
+      <button class="rate-btn rate-partial" onclick="rateSA('${t.id}',${qi},'partial')">~ Partial</button>
+      <button class="rate-btn rate-not" onclick="rateSA('${t.id}',${qi},'not')">✗ Need to revise</button>
+    </div></div>`;
+  });
+  return html;
+}
+
+function buildYoutube(t) {
+  const vids = YOUTUBE[t.id] || [];
+  let html = `<div class="solo-intro" style="margin-bottom:16px">Watch these videos to support your revision. Each is chosen specifically for KS3 and this topic.</div><div class="yt-grid">`;
+  vids.forEach(v => {
+    html += `<div class="yt-card"><div class="yt-top"><div class="yt-logo"><svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73C4.64 7.03 5.5 6.94 6.82 6.88 8.12 6.81 9.31 6.78 10.41 6.78L12 6.75c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg></div>
+    <div><div class="yt-title">${v.title}</div><div class="yt-channel">${v.channel}</div></div></div>
+    <div class="yt-desc">${v.desc}</div>
+    <a class="yt-link" href="${v.url}" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function buildSummary(t) {
+  return `<div class="sum-header"><h3>My Progress Summary — ${t.label}</h3>
+    <p>Complete your self-assessment and MCQs first, then fill in your name and copy the summary to paste into your teacher's Google Form.</p>
+    <div class="sum-name-row">
+      <label>Your name:</label><input type="text" id="sum-name-${t.id}" placeholder="Enter your name…" oninput="refreshSummary('${t.id}')">
+      <label style="margin-left:8px">Class:</label><input type="text" id="sum-class-${t.id}" placeholder="e.g. 7A" style="width:80px" oninput="refreshSummary('${t.id}')">
+    </div>
+    <div class="sum-actions">
+      <button class="btn btn-primary" onclick="copySummary('${t.id}')">📋 Copy summary text</button>
+      <span class="copy-success" id="copy-ok-${t.id}">✓ Copied! Paste into your teacher's form.</span>
+      <button class="btn btn-ghost" onclick="printSummary('${t.id}')">🖨 Print / Save as PDF</button>
+    </div></div>
+  <div id="sum-content-${t.id}">${buildSummaryContent(t)}</div>`;
+}
+
+function buildSummaryContent(t) {
+  let html = '';
+  const sc = mcqScores[t.id] || {right:0, total:0};
+  const pct = sc.total > 0 ? Math.round(sc.right/sc.total*100) : null;
+  html += `<div class="sum-mcq-row"><div class="sum-big-score">${sc.total>0?sc.right+'/'+sc.total:'—'}</div>
+    <div><div style="font-weight:600;font-size:14px">Multiple Choice Score ${pct!==null?'('+pct+'%)':''}</div>
+    <div style="font-size:12px;color:var(--muted)">${sc.total===0?'Complete the MCQ section first to see your score here.':pct>=75?'✓ Great score!':pct>=50?'~ Good — review incorrect answers.':'✗ Revisit the topic videos and revision spread.'}</div></div></div>`;
+  const levelNames = ['Prestructural','Unistructural','Multistructural','Relational','Extended Abstract'];
+  t.lessons.forEach((lesson,li) => {
+    let reached = -1;
+    lesson.criteria.forEach((c,ci) => { if (checks[`${t.id}-${li}-${ci}`]) reached = ci; });
+    const reachedLabel = reached>=0 ? levelNames[reached] : 'Not started';
+    const reachedColor = reached>=3?'var(--green)':reached>=2?'var(--amber)':reached>=0?'var(--red)':'var(--muted)';
+    html += `<div class="sum-block"><div class="sum-lesson-header"><span class="lesson-num-badge">L${li+1}</span>${lesson.title}<span style="margin-left:auto;font-size:12px;font-weight:500;color:${reachedColor}">${reachedLabel}</span></div>
+    <div class="sum-criteria-list">`;
+    lesson.criteria.forEach((c,ci) => {
+      const done = checks[`${t.id}-${li}-${ci}`];
+      html += `<div class="sum-criterion-row"><div class="sum-status-dot ${done?'dot-done':'dot-todo'}"></div><div style="color:${done?'var(--text)':'var(--muted)'}">${c.text}</div></div>`;
+    });
+    html += `</div></div>`;
+  });
+  return html;
+}
+
+function refreshSummary(topicId) {
+  const t = TOPICS.find(x=>x.id===topicId);
+  document.getElementById('sum-content-'+topicId).innerHTML = buildSummaryContent(t);
+}
+
+function copySummary(topicId) {
+  const t = TOPICS.find(x=>x.id===topicId);
+  const name = document.getElementById('sum-name-'+topicId).value || 'Unknown';
+  const cls = document.getElementById('sum-class-'+topicId).value || '—';
+  const sc = mcqScores[topicId] || {right:0, total:0};
+  const levelNames = ['Prestructural','Unistructural','Multistructural','Relational','Extended Abstract'];
+  let text = `YEAR 7 SCIENCE REVISION SUMMARY\nStudent: ${name} | Class: ${cls} | Topic: ${t.label} (${t.code})\nDate: ${new Date().toLocaleDateString('en-GB')}\n\nMCQ SCORE: ${sc.total>0?sc.right+'/'+sc.total+' ('+Math.round(sc.right/sc.total*100)+'%)':'Not attempted'}\n\nSELF-ASSESSMENT:\n`;
+  t.lessons.forEach((lesson,li) => {
+    let reached = -1;
+    lesson.criteria.forEach((c,ci) => { if (checks[`${topicId}-${li}-${ci}`]) reached = ci; });
+    text += `\nL${li+1}: ${lesson.title}\n  Highest SOLO level reached: ${reached>=0?levelNames[reached]:'Not started'}\n`;
+    lesson.criteria.forEach((c,ci) => { text += `  [${checks[`${topicId}-${li}-${ci}`]?'X':' '}] ${c.text}\n`; });
+  });
+  navigator.clipboard.writeText(text).then(() => {
+    const ok = document.getElementById('copy-ok-'+topicId);
+    ok.classList.add('show');
+    setTimeout(()=>ok.classList.remove('show'), 3000);
+  });
+}
+
+function printSummary(topicId) {
+  const panel = document.getElementById('panel-'+topicId);
+  panel.querySelectorAll('.section-panel').forEach(p=>p.classList.remove('print-target'));
+  document.getElementById(topicId+'-sum').classList.add('print-target');
+  window.print();
+}
+
+function toggleCheck(topicId,lessonIdx,critIdx,total) {
+  const key = `${topicId}-${lessonIdx}-${critIdx}`;
+  checks[key] = !checks[key];
+  const el = document.getElementById(`chk-${topicId}-${lessonIdx}-${critIdx}`);
+  el.classList.toggle("checked", checks[key]);
+  el.textContent = checks[key] ? "✓" : "";
+  let count = 0;
+  for (let i=0; i<total; i++) { if (checks[`${topicId}-${lessonIdx}-${i}`]) count++; }
+  const prog = document.getElementById(`prog-${topicId}-${lessonIdx}`);
+  if (prog) prog.style.width = (count/total*100)+"%";
+}
+
+function answerMCQ(topicId,qIdx,chosen,correct) {
+  if (mcqAnswered[`${topicId}-${qIdx}`]) return;
+  mcqAnswered[`${topicId}-${qIdx}`] = true;
+  const block = document.getElementById(`mcq-${topicId}-${qIdx}`);
+  const opts = block.querySelectorAll(".mcq-opt");
+  opts.forEach((o,i) => { o.disabled=true; if(i===correct) o.classList.add("correct"); else if(i===chosen) o.classList.add("wrong"); });
+  const fb = document.getElementById(`mcq-fb-${topicId}-${qIdx}`);
+  const topic = TOPICS.find(t=>t.id===topicId);
+  fb.textContent = (chosen===correct?"✓ Correct! ":"✗ Incorrect. ") + topic.mcqs[qIdx].exp;
+  fb.className = "mcq-feedback show " + (chosen===correct?"ok":"no");
+  if (!mcqScores[topicId]) mcqScores[topicId] = {right:0, total:0};
+  mcqScores[topicId].total++;
+  if (chosen===correct) mcqScores[topicId].right++;
+  const scoreEl = document.getElementById(`mcq-score-${topicId}`);
+  if (scoreEl) scoreEl.textContent = `Score: ${mcqScores[topicId].right}/${mcqScores[topicId].total}`;
+}
+
+function resetMCQ(topicId) {
+  const topic = TOPICS.find(t=>t.id===topicId);
+  topic.mcqs.forEach((_,qi) => {
+    delete mcqAnswered[`${topicId}-${qi}`];
+    const block = document.getElementById(`mcq-${topicId}-${qi}`);
+    block.querySelectorAll(".mcq-opt").forEach(o=>{ o.disabled=false; o.classList.remove("correct","wrong"); });
+    const fb = document.getElementById(`mcq-fb-${topicId}-${qi}`);
+    fb.className="mcq-feedback"; fb.textContent="";
+  });
+  mcqScores[topicId] = {right:0, total:0};
+  const scoreEl = document.getElementById(`mcq-score-${topicId}`);
+  if (scoreEl) scoreEl.textContent = "Score: —";
+}
+
+function showModel(topicId,qIdx) {
+  document.getElementById(`model-${topicId}-${qIdx}`).classList.add("show");
+  document.getElementById(`rate-${topicId}-${qIdx}`).classList.add("show");
+}
+
+function clearSA(topicId,qIdx) {
+  document.getElementById(`sa-input-${topicId}-${qIdx}`).value = "";
+  document.getElementById(`model-${topicId}-${qIdx}`).classList.remove("show");
+  document.getElementById(`rate-${topicId}-${qIdx}`).classList.remove("show");
+}
+
+function rateSA(topicId,qIdx,rating) {
+  const rateEl = document.getElementById(`rate-${topicId}-${qIdx}`);
+  const msgs = {got:"✓ Great — marked as understood.",partial:"~ Partially understood — revisit later.",not:"✗ Needs more revision — review your notes."};
+  const span = document.createElement("span");
+  span.style.cssText = "font-size:12px;margin-left:8px;color:var(--muted)";
+  span.textContent = msgs[rating]; span.className = "rated-msg";
+  const ex = rateEl.querySelector("span.rated-msg"); if(ex) ex.remove();
+  rateEl.appendChild(span);
+}
+
+function switchTopic(id) {
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.topic===id));
+  document.querySelectorAll(".topic-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+id));
+}
+
+function switchSection(topicId,section,btn) {
+  const panel = document.getElementById("panel-"+topicId);
+  panel.querySelectorAll(".sec-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  panel.querySelectorAll(".section-panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById(`${topicId}-${section}`).classList.add("active");
+}
+
+buildNav();
+buildPanels();
+</script>
+</body>
+</html>
